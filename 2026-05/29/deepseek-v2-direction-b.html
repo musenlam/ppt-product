@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080,height=1440"><title>方向B·暗金海报风</title>
+<style>
+:root{--bg:#1A1A1A;--gold:#C8A96E;--gold-light:#E0C78A;--text:#F0EDE8;--red:#B0504A;--muted:rgba(240,237,232,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1440px;overflow:hidden;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;background:var(--bg);color:var(--text)}
+.slide{width:1080px;height:1440px;padding:80px 72px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
+.slide.light{background:#F5F3EE;color:var(--bg)}
+.slide.light h2{color:var(--bg)}
+.rule{width:100%;height:1px;background:rgba(240,237,232,.1);margin:28px 0}
+.cover-hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.cover-hero h1{font-size:96px;font-weight:900;line-height:1.1;letter-spacing:.03em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:36px}
+.cover-hero .hero-num{font-size:180px;font-weight:900;color:var(--gold);line-height:.85;margin:20px 0}
+.cover-hero .sub{font-size:28px;opacity:.6;max-width:600px;line-height:1.6}
+.cover-hero .badge{display:inline-block;border:2px solid var(--red);color:var(--red);padding:8px 24px;font-size:22px;font-weight:700;letter-spacing:.1em;margin-top:28px}
+.chrome{font-size:18px;opacity:.35;letter-spacing:.15em;text-transform:uppercase;margin-bottom:40px;font-family:"Georgia",serif}
+.foot{font-size:16px;opacity:.25;text-align:right;margin-top:auto;padding-top:24px;border-top:1px solid rgba(240,237,232,.08)}
+h2{font-size:56px;font-weight:800;margin-bottom:40px;line-height:1.2;color:var(--gold)}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:32px 28px}
+.card h3{font-size:26px;font-weight:700;margin-bottom:16px;color:var(--gold)}
+.card p{font-size:20px;line-height:1.7;opacity:.7}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;align-content:center}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1;align-content:center}
+.kpi{text-align:center;padding:36px 20px}
+.kpi .num{font-size:80px;font-weight:900;color:var(--gold);line-height:1}
+.kpi .label{font-size:18px;opacity:.5;margin-top:14px}
+.timeline{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0}
+.tl-item{display:flex;gap:28px;align-items:flex-start;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.tl-item .date{font-size:22px;font-weight:800;color:var(--gold);min-width:100px}
+.tl-item .desc h4{font-size:26px;font-weight:700;margin-bottom:8px}
+.tl-item .desc p{font-size:18px;opacity:.5;line-height:1.5}
+.compare{display:grid;grid-template-columns:1fr 80px 1fr;gap:24px;flex:1;align-items:center}
+.compare .side{text-align:center;padding:40px 28px;border:1px solid rgba(255,255,255,.08)}
+.compare .side.old{opacity:.4}
+.compare .side h3{font-size:36px;font-weight:800;margin-bottom:16px;color:var(--gold)}
+.compare .side p{font-size:20px;line-height:1.6;opacity:.7}
+.compare .vs{font-size:40px;font-weight:900;color:var(--gold);text-align:center}
+.bar-item{display:grid;grid-template-columns:200px 1fr 100px;gap:20px;align-items:center;padding:18px 0}
+.bar-item .name{font-size:24px;font-weight:700}
+.bar-item .bar{height:24px;background:var(--gold);min-width:4px}
+.bar-item .val{font-size:20px;font-weight:600;text-align:right;color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;flex:1;align-content:center}
+.step{text-align:center;padding:24px 8px;border-top:2px solid var(--gold)}
+.step .n{font-size:22px;font-weight:800;color:var(--gold)}
+.step .t{font-size:20px;font-weight:700;margin:14px 0 8px}
+.step .d{font-size:15px;opacity:.4;line-height:1.4}
+.quote{flex:1;display:flex;align-items:center;justify-content:center;font-size:44px;line-height:1.6;text-align:center;font-weight:700}
+.quote .highlight{color:var(--gold)}
+</style></head><body>
+
+<!-- S1 Cover -->
+<div class="slide"><div class="chrome">ONE · AI设计前沿 · FIELD NOTE</div>
+<div class="cover-hero"><h1>设计师，<br>Claude有替代了</h1>
+<div class="hero-num">1/35</div>
+<p class="sub">被封的DeepSeek，反手做了一个Claude Code。<br>12天。设计师的工具链要洗牌了。</p>
+<div class="badge">12 DAYS · MAY 2026</div></div>
+<div class="foot">01 / 09 · 暗金海报风</div></div>
+
+<!-- S2 Timeline -->
+<div class="slide"><div class="chrome">CHRONOLOGY · 12 DAYS</div>
+<h2>因果链</h2>
+<div class="timeline"><div class="tl-item"><div class="date">05.07</div><div class="desc"><h4>封锁</h4><p>Claude Desktop白名单，DeepSeek V4被封</p></div></div>
+<div class="tl-item"><div class="date">05.12</div><div class="desc"><h4>验证</h4><p>DeepSeek-TUI开源，4天3000+星</p></div></div>
+<div class="tl-item"><div class="date">05.19</div><div class="desc"><h4>反击</h4><p>Harness团队招聘，正面对标Claude Code</p></div></div></div>
+<div class="foot">02 / 09</div></div>
+
+<!-- S3 KPI -->
+<div class="slide"><div class="chrome">DATA SNAPSHOT</div>
+<h2>四个数字</h2>
+<div class="grid-2"><div class="kpi"><div class="num">$2.5B</div><div class="label">Claude Code 年化收入</div></div>
+<div class="kpi"><div class="num">1/35</div><div class="label">DeepSeek 价格比</div></div>
+<div class="kpi"><div class="num">3K+</div><div class="label">GitHub 社区验证</div></div>
+<div class="kpi"><div class="num">80.6%</div><div class="label">SWE-bench 代码能力</div></div></div>
+<div class="foot">03 / 09</div></div>
+
+<!-- S4 Formula -->
+<div class="slide"><div class="chrome">DEFINITION</div>
+<h2>Model + Harness<br>= Agent</h2>
+<div class="grid-3"><div class="card"><h3>上下文 & 工具</h3><p>上下文管理 / 工具调用<br>任务规划 / 文件读写</p></div>
+<div class="card"><h3>执行 & 反馈</h3><p>代码修改 / 终端执行<br>反馈回收 / 评测闭环</p></div>
+<div class="card" style="border-color:var(--gold);border-width:2px"><h3>一句话定义</h3><p style="font-size:26px;font-weight:700;color:var(--gold)">模型以外的所有工作</p></div></div>
+<div class="foot">04 / 09</div></div>
+
+<!-- S5 Compare -->
+<div class="slide"><div class="chrome">TOOLCHAIN MIGRATION</div>
+<h2>从单点到舰队</h2>
+<div class="compare"><div class="side old"><h3>旧</h3><p>Claude Code<br>单点依赖</p></div><div class="vs">→</div>
+<div class="side" style="border-color:var(--gold)"><h3>新</h3><p>三Agent分工<br>各司其职</p></div></div>
+<div class="foot">05 / 09</div></div>
+
+<!-- S6 Strategy -->
+<div class="slide"><div class="chrome">ALLOCATION</div>
+<h2>三条线都要会</h2>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+<div class="bar-item"><div class="name">Claude Code</div><div class="bar" style="width:95%"></div><div class="val">架构</div></div>
+<div class="bar-item"><div class="name">Harness</div><div class="bar" style="width:75%"></div><div class="val">批量</div></div>
+<div class="bar-item"><div class="name">Cursor</div><div class="bar" style="width:85%"></div><div class="val">编排</div></div></div>
+<div class="foot">06 / 09</div></div>
+
+<!-- S7 Pipeline -->
+<div class="slide"><div class="chrome">CONTENT OS</div>
+<h2>全自动管线</h2>
+<div class="steps"><div class="step"><div class="n">01</div><div class="t">选题</div><div class="d">简报筛选</div></div>
+<div class="step"><div class="n">02</div><div class="t">脚本</div><div class="d">标题正文</div></div>
+<div class="step"><div class="n">03</div><div class="t">提示词</div><div class="d">AI生成</div></div>
+<div class="step"><div class="n">04</div><div class="t">PPT</div><div class="d">HTML</div></div>
+<div class="step"><div class="n">05</div><div class="t">截图</div><div class="d">1080P</div></div>
+<div class="step"><div class="n">06</div><div class="t">发布</div><div class="d">就绪</div></div></div>
+<div class="foot">07 / 09</div></div>
+
+<!-- S8 Stance -->
+<div class="slide"><div class="chrome">MY POSITION</div>
+<div class="quote"><p>我现在<span class="highlight">不急着站队</span>。<br>两条线都摸一遍，<br>再告诉你哪个值。</p></div>
+<div class="foot">08 / 09 · ONE · AI设计前沿</div></div>
+
+<!-- S9 Closing -->
+<div class="slide"><div class="chrome">CLOSING MANIFESTO</div>
+<div class="cover-hero"><h1 style="font-size:68px">AI 编程<br>不会只有一个选项</h1>
+<p class="sub" style="margin-top:40px">Claude做架构 · Harness做批量 · Cursor做编排</p>
+<div class="rule" style="width:120px;margin:40px auto"></div>
+<p style="font-size:22px;opacity:.4;text-align:center">设计师管 Agent，不是被工具管</p></div>
+<div class="foot">09 / 09 · END</div></div>
+
+</body></html>

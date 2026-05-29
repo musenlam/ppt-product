@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080,height=1440"><title>方向C·极简信息图</title>
+<style>
+:root{--paper:#FAFAF8;--ink:#1A1A1A;--accent:#3B6FB6;--line:#E0E0E0;--muted:#8A8A8A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1440px;overflow:hidden;font-family:"Inter","PingFang SC","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink)}
+.slide{width:1080px;height:1440px;padding:80px 80px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--paper)}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.rule{width:100%;height:1px;background:var(--line);margin:32px 0}
+.rule.thin{height:.5px;opacity:.5}
+.cover-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0}
+.cover-hero .mega-num{font-size:160px;font-weight:200;line-height:.9;letter-spacing:-.04em;color:var(--accent);margin-bottom:16px}
+.cover-hero h1{font-size:72px;font-weight:200;line-height:1.1;letter-spacing:-.02em;margin-bottom:28px}
+.cover-hero .sub{font-size:24px;color:var(--muted);max-width:520px;line-height:1.6;font-weight:400}
+.chrome{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:40px}
+.chrome .r{opacity:.5}
+.foot{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:auto;padding-top:28px;border-top:1px solid var(--line)}
+h2{font-size:42px;font-weight:200;margin-bottom:48px;line-height:1.25;letter-spacing:-.015em}
+.card{background:#F5F5F4;padding:36px 32px}
+.card h3{font-size:16px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px}
+.card p{font-size:20px;line-height:1.8;color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;align-content:center}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1;align-content:center}
+.grid-4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;flex:1;align-content:center}
+.kpi{text-align:left;padding:28px 0;border-top:1px solid var(--line)}
+.kpi .num{font-size:64px;font-weight:200;color:var(--accent);line-height:1;letter-spacing:-.03em}
+.kpi .label{font-size:16px;color:var(--muted);margin-top:12px;text-transform:uppercase;letter-spacing:.06em}
+.timeline{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0}
+.tl-item{display:grid;grid-template-columns:80px 1fr;gap:28px;align-items:baseline;padding:24px 0;border-bottom:.5px solid var(--line)}
+.tl-item .date{font-size:18px;font-weight:600;color:var(--accent)}
+.tl-item .desc h4{font-size:26px;font-weight:300;margin-bottom:8px}
+.tl-item .desc p{font-size:18px;color:var(--muted);line-height:1.5}
+.compare{display:grid;grid-template-columns:1fr 40px 1fr;gap:32px;flex:1;align-items:center}
+.compare .divider{width:1px;height:200px;background:var(--line);justify-self:center}
+.compare .side h3{font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:24px;color:var(--muted)}
+.compare .side.new h3{color:var(--accent)}
+.compare .side .big{font-size:40px;font-weight:200;line-height:1.2;margin-bottom:16px}
+.compare .side p{font-size:18px;color:var(--muted);line-height:1.6}
+.bar-item{display:grid;grid-template-columns:200px 1fr 80px;gap:24px;align-items:center;padding:14px 0}
+.bar-item .name{font-size:22px;font-weight:400}
+.bar-item .bar{height:4px;background:var(--accent);min-width:4px}
+.bar-item .val{font-size:18px;font-weight:300;text-align:right;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;flex:1;align-content:center}
+.step{padding:24px 12px;border-top:2px solid var(--accent)}
+.step .n{font-size:20px;font-weight:600;color:var(--accent)}
+.step .t{font-size:20px;font-weight:500;margin:16px 0 8px}
+.step .d{font-size:15px;color:var(--muted);line-height:1.4}
+.quote{flex:1;display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1.6;text-align:center;font-weight:200}
+.quote .accent{color:var(--accent);font-weight:400}
+.closing-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center;flex:1;align-content:center}
+.closing-nums .n{font-size:80px;font-weight:200;color:var(--accent);line-height:1;letter-spacing:-.03em}
+.closing-nums .l{font-size:18px;color:var(--muted);margin-top:16px}
+</style></head><body>
+
+<!-- S1 Cover -->
+<div class="slide"><div class="chrome"><div>ONE · AI设计前沿</div><div class="r">FIELD NOTE · 2026.05</div></div>
+<div class="cover-hero"><div class="mega-num">1/35</div>
+<h1>设计师，<br>Claude有替代了</h1>
+<p class="sub">被封杀12天后，DeepSeek反手做了一个Claude Code。<br>同等能力，1/35的价格。</p></div>
+<div class="foot"><div>01 / 09 · 极简信息图</div><div>→</div></div></div>
+
+<!-- S2 Timeline -->
+<div class="slide"><div class="chrome"><div>CHRONOLOGY</div><div class="r">02 / 09</div></div>
+<h2>12 天因果链</h2>
+<div class="timeline"><div class="tl-item"><div class="date">05.07</div><div class="desc"><h4>Claude封杀DeepSeek</h4><p>白名单机制，第三方模型无法接入</p></div></div>
+<div class="tl-item"><div class="date">05.12</div><div class="desc"><h4>GitHub 3,000+ 星</h4><p>DeepSeek-TUI 开源项目验证市场刚需</p></div></div>
+<div class="tl-item"><div class="date">05.19</div><div class="desc"><h4>DeepSeek 招聘 Harness</h4><p>正面做自己的 Claude Code</p></div></div></div>
+<div class="foot"><div></div><div>02 / 09</div></div></div>
+
+<!-- S3 KPI -->
+<div class="slide dark"><div class="chrome" style="color:rgba(255,255,255,.4)"><div>DATA</div><div class="r">03 / 09</div></div>
+<h2 style="color:var(--paper)">四个数字</h2>
+<div class="grid-4"><div class="kpi" style="border-color:rgba(255,255,255,.1)"><div class="num">$2.5B</div><div class="label" style="color:rgba(255,255,255,.4)">Claude Code 年化收入</div></div>
+<div class="kpi" style="border-color:rgba(255,255,255,.1)"><div class="num">1/35</div><div class="label" style="color:rgba(255,255,255,.4)">DeepSeek 价格比</div></div>
+<div class="kpi" style="border-color:rgba(255,255,255,.1)"><div class="num">3K+</div><div class="label" style="color:rgba(255,255,255,.4)">社区验证</div></div>
+<div class="kpi" style="border-color:rgba(255,255,255,.1)"><div class="num">80.6%</div><div class="label" style="color:rgba(255,255,255,.4)">SWE-bench</div></div></div>
+<div class="foot" style="color:rgba(255,255,255,.25);border-color:rgba(255,255,255,.08)"><div></div><div>03 / 09</div></div></div>
+
+<!-- S4 Formula -->
+<div class="slide"><div class="chrome"><div>DEFINITION</div><div class="r">04 / 09</div></div>
+<h2>Model + Harness = Agent</h2>
+<div class="grid-3"><div class="card"><h3>上下文 & 工具</h3><p>上下文管理<br>工具调用<br>任务规划<br>文件读写</p></div>
+<div class="card"><h3>执行 & 反馈</h3><p>代码修改<br>终端执行<br>反馈回收<br>评测闭环</p></div>
+<div class="card" style="background:var(--accent)"><h3 style="color:rgba(255,255,255,.7)">一句话定义</h3><p style="font-size:26px;font-weight:300;color:#fff">模型以外的<br>所有工作</p></div></div>
+<div class="foot"><div></div><div>04 / 09</div></div></div>
+
+<!-- S5 Compare -->
+<div class="slide"><div class="chrome"><div>MIGRATION</div><div class="r">05 / 09</div></div>
+<h2>从单点到舰队</h2>
+<div class="compare"><div class="side old"><h3>BEFORE</h3><div class="big">Claude Code<br>单点依赖</div><p>封杀=链路断裂<br>没有备选方案</p></div>
+<div class="divider"></div>
+<div class="side new"><h3>AFTER</h3><div class="big" style="color:var(--accent)">三 Agent<br>分工编排</div><p>Claude / Harness / Cursor<br>各司其职</p></div></div>
+<div class="foot"><div></div><div>05 / 09</div></div></div>
+
+<!-- S6 Strategy -->
+<div class="slide"><div class="chrome"><div>ALLOCATION</div><div class="r">06 / 09</div></div>
+<h2>三条线都要会</h2>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px">
+<div class="bar-item"><div class="name">Claude Code</div><div class="bar" style="width:95%"></div><div class="val">架构</div></div>
+<div class="bar-item"><div class="name">Harness</div><div class="bar" style="width:75%"></div><div class="val">批量</div></div>
+<div class="bar-item"><div class="name">Cursor</div><div class="bar" style="width:85%"></div><div class="val">编排</div></div></div>
+<div class="foot"><div></div><div>06 / 09</div></div></div>
+
+<!-- S7 Pipeline -->
+<div class="slide dark"><div class="chrome" style="color:rgba(255,255,255,.4)"><div>CONTENT OS</div><div class="r">07 / 09</div></div>
+<h2 style="color:var(--paper)">全自动管线</h2>
+<div class="steps"><div class="step" style="border-color:rgba(255,255,255,.15)"><div class="n" style="color:rgba(255,255,255,.6)">01</div><div class="t" style="color:var(--paper)">选题</div><div class="d" style="color:rgba(255,255,255,.3)">简报筛选</div></div>
+<div class="step" style="border-color:rgba(255,255,255,.15)"><div class="n" style="color:rgba(255,255,255,.6)">02</div><div class="t" style="color:var(--paper)">脚本</div><div class="d" style="color:rgba(255,255,255,.3)">标题正文</div></div>
+<div class="step" style="border-color:rgba(255,255,255,.15)"><div class="n" style="color:rgba(255,255,255,.6)">03</div><div class="t" style="color:var(--paper)">提示词</div><div class="d" style="color:rgba(255,255,255,.3)">AI生成</div></div>
+<div class="step" style="border-color:rgba(255,255,255,.15)"><div class="n" style="color:rgba(255,255,255,.6)">04</div><div class="t" style="color:var(--paper)">PPT</div><div class="d" style="color:rgba(255,255,255,.3)">HTML</div></div>
+<div class="step" style="border-color:rgba(255,255,255,.15)"><div class="n" style="color:rgba(255,255,255,.6)">05</div><div class="t" style="color:var(--paper)">截图</div><div class="d" style="color:rgba(255,255,255,.3)">1080P</div></div>
+<div class="step" style="border-color:rgba(255,255,255,.15)"><div class="n" style="color:rgba(255,255,255,.6)">06</div><div class="t" style="color:var(--paper)">发布</div><div class="d" style="color:rgba(255,255,255,.3)">就绪</div></div></div>
+<div class="foot" style="color:rgba(255,255,255,.25);border-color:rgba(255,255,255,.08)"><div></div><div>07 / 09</div></div></div>
+
+<!-- S8 Stance -->
+<div class="slide"><div class="chrome"><div>POSITION</div><div class="r">08 / 09</div></div>
+<div class="quote"><p>我现在<span class="accent">不急着站队</span>。<br>两条线都摸一遍，<br>再告诉你哪个值。</p></div>
+<div class="foot"><div>ONE · AI设计前沿</div><div>08 / 09</div></div></div>
+
+<!-- S9 Closing -->
+<div class="slide dark"><div class="chrome" style="color:rgba(255,255,255,.4)"><div>CLOSING</div><div class="r">09 / 09</div></div>
+<div class="cover-hero" style="align-items:center;text-align:center"><h1 style="color:var(--paper);font-size:56px;text-align:center">AI 编程<br>不会只有一个选项</h1>
+<div class="rule thin" style="width:80px;margin:40px auto;background:rgba(255,255,255,.15)"></div>
+<div class="closing-nums" style="margin-top:40px"><div class="n">3</div><div class="n">1/35</div><div class="n">12</div></div>
+<div style="display:flex;justify-content:center;gap:80px;margin-top:16px"><div class="l" style="color:rgba(255,255,255,.4);font-size:16px">条分工线</div><div class="l" style="color:rgba(255,255,255,.4);font-size:16px">价格比</div><div class="l" style="color:rgba(255,255,255,.4);font-size:16px">天因果链</div></div>
+<p style="font-size:20px;color:rgba(255,255,255,.3);text-align:center;margin-top:48px">设计师管 Agent，不是被工具管</p></div>
+<div class="foot" style="color:rgba(255,255,255,.2);border-color:rgba(255,255,255,.06)"><div>ONE · AI设计前沿</div><div>END</div></div></div>
+
+</body></html>

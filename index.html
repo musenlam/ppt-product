@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONE · AI设计前沿 · PPT画廊</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, 'PingFang SC', sans-serif; background: #1a1a2e; color: #fff; padding: 40px 20px; max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 8px; }
+  p.sub { font-size: 14px; color: #888; margin-bottom: 32px; }
+  .deck { background: #16213e; border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .deck a { color: #ff6b35; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .deck .date { color: #666; font-size: 13px; white-space: nowrap; margin-left: 16px; }
+</style>
+</head>
+<body>
+<h1>ONE · AI设计前沿</h1>
+<p class="sub">PPT 在线预览 · Swiss Internationalism 风格</p>
+<div id="list"></div>
+<script>
+fetch('https://api.github.com/repos/musenlam/ppt-product/git/trees/main?recursive=1')
+  .then(r => r.json())
+  .then(data => {
+    const htmlFiles = data.tree.filter(f => f.path.endsWith('.html'));
+    const list = document.getElementById('list');
+    htmlFiles.forEach(f => {
+      const parts = f.path.split('/');
+      const name = parts[parts.length - 1].replace('.html', '');
+      const date = parts.slice(0, -1).join('/');
+      list.innerHTML += `<div class="deck"><a href="${f.path}">${name}</a><span class="date">${date}</span></div>`;
+    });
+  })
+  .catch(() => {
+    document.getElementById('list').innerHTML = '<p style="color:#888;">加载中...</p>';
+  });
+</script>
+</body>
+</html>

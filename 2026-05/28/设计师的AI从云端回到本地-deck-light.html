@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1440">
+<title>设计师的AI，从云端回到本地</title>
+<style>
+:root {
+  --bg-light: #F7F5F2;
+  --bg-bill: #F5F3EF;
+  --bg-cover: #0F0F17;
+  --bg-stance: #0F0F17;
+  --tx: #1A1A20;
+  --tx2: #7D7D8A;
+  --cold: #3B6FB6;
+  --warm: #C07850;
+  --red: #C05050;
+  --div: #D9D9E0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:100vw; height:100vh; overflow:hidden;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei UI",sans-serif;
+  background:#000;
+}
+#deck {
+  display:flex; width:900vw; height:100vh;
+  transform:translateX(0);
+}
+.slide {
+  width:100vw; height:100vh;
+  display:flex; flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  padding:6vw 5.5vw;
+  position:relative;
+  overflow:hidden;
+}
+.slide.dark  { background:var(--bg-cover); color:#fff; }
+.slide.dark2 { background:var(--bg-stance); color:#fff; }
+.slide.light { background:var(--bg-light); color:var(--tx); }
+.slide.bill  { background:var(--bg-bill); color:var(--tx); }
+
+/* typography */
+h1 { font-size:min(7.2vw,10.5vh); font-weight:200; line-height:1.15; letter-spacing:.02em; }
+h2 { font-size:min(5.4vw,8vh); font-weight:200; line-height:1.2; }
+h3 { font-size:min(3.6vw,5.4vh); font-weight:300; line-height:1.3; }
+h4 { font-size:min(2.8vw,4.2vh); font-weight:400; line-height:1.35; }
+.body { font-size:max(40px,min(2.4vw,3.6vh)); font-weight:400; line-height:1.6; color:var(--tx2); }
+.meta { font-size:max(28px,min(2vw,3vh)); font-weight:400; color:var(--tx2); letter-spacing:.04em; }
+.mono { font-size:max(28px,min(2vw,3vh)); font-family:"SF Mono","Cascadia Code",monospace; color:var(--tx2); }
+.num  { font-size:min(9vw,13vh); font-weight:200; line-height:1; }
+
+.dark .body, .dark .meta, .dark .mono, .dark2 .body, .dark2 .meta, .dark2 .mono { color:rgba(255,255,255,.55); }
+
+.accent-cold { color:var(--cold); }
+.accent-warm { color:var(--warm); }
+.accent-red  { color:var(--red); }
+
+/* components */
+.card {
+  background:#fff; padding:min(3vw,2.5vh) min(3.6vw,3vh);
+  display:flex; flex-direction:column; gap:min(1.6vw,1.2vh);
+}
+.dark .card, .dark2 .card { background:rgba(255,255,255,.06); }
+
+.row { display:flex; align-items:center; gap:min(2vw,1.5vh); }
+.col { display:flex; flex-direction:column; }
+.gap1 { gap:min(2vw,1.5vh); }
+.gap2 { gap:min(4vw,3vh); }
+.gap3 { gap:min(6vw,4.5vh); }
+
+.split { display:flex; width:100%; gap:min(4vw,3vh); }
+.split > * { flex:1; }
+
+.tag {
+  display:inline-block; padding:min(1vw,.8vh) min(2vw,1.6vh);
+  font-size:max(26px,min(1.8vw,2.8vh)); font-weight:500; letter-spacing:.05em;
+}
+.tag-red  { background:var(--red); color:#fff; }
+.tag-blue { background:var(--cold); color:#fff; }
+
+.hairline { width:100%; height:1px; background:var(--div); }
+.dark .hairline, .dark2 .hairline { background:rgba(255,255,255,.12); }
+
+.dot-red  { width:10px; height:10px; background:var(--red); flex-shrink:0; }
+.dot-blue { width:10px; height:10px; background:var(--cold); flex-shrink:0; }
+
+/* page indicator */
+.page-dot {
+  position:absolute; bottom:min(3vw,2.5vh); right:min(4vw,3.5vh);
+  font-size:min(2vw,3vh); color:var(--tx2);
+  letter-spacing:.06em;
+}
+.dark .page-dot, .dark2 .page-dot { color:rgba(255,255,255,.3); }
+
+/* organic curve */
+.curve { position:absolute; opacity:.15; pointer-events:none; }
+
+/* S2 pain cards */
+.pain-card {
+  display:flex; align-items:flex-start; gap:min(2.4vw,2vh);
+  padding:min(2.4vw,2vh) min(3vw,2.5vh);
+  background:#fff; border-left:4px solid var(--red);
+}
+.pain-num {
+  font-size:min(3.6vw,5.4vh); font-weight:200; color:var(--red);
+  line-height:1; flex-shrink:0; width:min(4vw,3.5vh); text-align:center;
+}
+
+/* S3 compare rows */
+.compare-row {
+  display:flex; align-items:center; width:100%;
+  padding:min(2vw,1.5vh) 0;
+  border-bottom:1px solid var(--div);
+}
+.compare-label {
+  width:min(12vw,10vh); font-size:max(32px,min(2.4vw,3.6vh));
+  font-weight:400; color:var(--tx); flex-shrink:0;
+}
+.compare-left {
+  flex:1; font-size:max(30px,min(2.2vw,3.2vh));
+  color:var(--tx2); padding-right:min(3vw,2.5vh); text-align:right;
+}
+.compare-divider {
+  width:1px; height:min(4vw,4vh); background:var(--div); flex-shrink:0;
+}
+.compare-right {
+  flex:1; font-size:max(30px,min(2.2vw,3.2vh));
+  color:var(--cold); font-weight:500; padding-left:min(3vw,2.5vh);
+}
+
+/* S4 spec cards */
+.spec-grid {
+  display:grid; grid-template-columns:1fr 1fr 1fr;
+  gap:min(2.4vw,2vh); width:100%;
+}
+.spec-card {
+  background:#fff; padding:min(3vw,2.5vh) min(2.8vw,2.3vh);
+  display:flex; flex-direction:column; gap:min(1vw,.8vh);
+  border-top:3px solid var(--cold);
+}
+.spec-val {
+  font-size:min(4vw,6vh); font-weight:200; color:var(--cold); line-height:1.1;
+}
+.spec-unit {
+  font-size:max(28px,min(2vw,3vh)); color:var(--tx2);
+}
+
+/* S5 cost bars */
+.cost-col {
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:min(2vw,1.5vh);
+}
+.cost-bar {
+  width:min(16vw,14vh); transition:none;
+}
+.cost-bar-cloud {
+  height:min(36vw,52vh); background:rgba(192,80,80,.25);
+  display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+  padding-bottom:min(2vw,1.5vh);
+}
+.cost-bar-local {
+  height:min(9vw,13vh); background:var(--cold);
+  display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+  padding-bottom:min(2vw,1.5vh);
+}
+
+/* S6 tool cards */
+.tool-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:min(2.4vw,2vh); width:100%;
+}
+.tool-card {
+  background:#fff; padding:min(3vw,2.5vh) min(3vw,2.5vh);
+  display:flex; flex-direction:column; gap:min(1.4vw,1vh);
+}
+.tool-icon { font-size:min(5vw,7.5vh); line-height:1; }
+
+/* S7 suitability */
+.suit-row {
+  display:flex; align-items:center; width:100%;
+  padding:min(2.4vw,2vh) min(3vw,2.5vh);
+  background:#fff; gap:min(3vw,2.5vh);
+}
+.suit-row + .suit-row { margin-top:min(1.6vw,1.2vh); }
+.suit-tool { flex:2; font-size:max(32px,min(2.4vw,3.6vh)); font-weight:500; color:var(--tx); }
+.suit-who  { flex:2; font-size:max(30px,min(2.2vw,3.2vh)); color:var(--tx2); }
+.suit-star { flex:1; font-size:max(28px,min(2vw,3vh)); color:var(--warm); letter-spacing:.08em; text-align:right; }
+
+/* S8 honest list */
+.honest-item {
+  display:flex; align-items:flex-start; gap:min(2.4vw,2vh);
+  padding:min(2vw,1.5vh) 0;
+}
+.honest-num {
+  font-size:min(5vw,7.5vh); font-weight:200; color:var(--cold);
+  line-height:1; flex-shrink:0;
+}
+
+/* S9 poll */
+.poll-options {
+  display:flex; flex-direction:column; gap:min(2.4vw,2vh);
+  width:100%; max-width:75%; align-self:center;
+}
+.poll-opt {
+  padding:min(3vw,2.5vh) min(4vw,3.5vh);
+  font-size:max(40px,min(2.6vw,4vh)); font-weight:400;
+  border:1px solid var(--div); background:#fff;
+  text-align:center; color:var(--tx);
+}
+.poll-opt.highlight { border-color:var(--cold); color:var(--cold); font-weight:500; }
+
+/* organic curve SVG */
+.curve { position:absolute; opacity:.15; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+<!-- ═══════════ S1 · 封面（浅色变体） ═══════════ -->
+<section class="slide light" style="align-items:center; text-align:center">
+  <div class="col" style="width:100%; align-items:center; gap:min(4vw,3vh)">
+    <span class="meta" style="color:var(--cold); letter-spacing:.08em; font-weight:600">设计师 × AI工具链</span>
+    <h1 style="font-size:min(10vw,14.5vh); font-weight:700; max-width:18ch; line-height:1.2; letter-spacing:.01em; color:var(--tx)">
+      设计师的AI，<br>从云端回到<span style="color:var(--cold)">本地</span>
+    </h1>
+    <p class="body" style="color:var(--tx); font-weight:500; letter-spacing:.06em; font-size:max(36px,min(2.1vw,3vh))">
+      不用排队 · 没人限流 · 不会崩
+    </p>
+    <div style="width:min(16vw,14vh); height:1px; background:var(--div)"></div>
+    <p class="body" style="color:var(--cold); font-weight:600; font-size:max(38px,min(2.3vw,3.4vh))">
+      每月$700的云AI账单，可以停了
+    </p>
+    <p class="meta" style="margin-top:min(4vw,3vh); color:var(--tx2); font-weight:500">
+      来自一个13年设计师的真实账单
+    </p>
+  </div>
+  <!-- OCR search keywords -->
+  <span style="position:absolute; bottom:min(1.5vw,1.2vh); left:min(2.5vw,2vh); font-size:10px; color:rgba(0,0,0,.04); pointer-events:none; user-select:none; line-height:1.2">
+    本地AI · 设计师工具链 · ComfyUI · Ollama · AI设计工作流
+  </span>
+  <svg class="curve" style="right:0; bottom:12vh; width:55%; height:32vh" viewBox="0 0 400 200">
+    <path d="M0 180 Q100 100 200 140 Q300 180 400 50" fill="none" stroke="var(--cold)" stroke-width="1.5" opacity=".12"/>
+  </svg>
+  <span class="page-dot">1 / 9</span>
+</section>
+
+<!-- ═══════════ S2 · 三个痛点（浅色） ═══════════ -->
+<section class="slide light">
+  <h3 style="margin-bottom:min(4vw,3vh)">钱是一回事</h3>
+  <p class="body" style="margin-bottom:min(3vw,2.5vh)">真要命的是这几个场景</p>
+  <div class="col gap2" style="width:100%">
+    <div class="pain-card">
+      <span class="pain-num">1</span>
+      <div class="col gap1">
+        <h4 style="color:var(--tx); font-weight:500">签了保密协议</h4>
+        <p class="body">我低头看屏幕，每个AI工具都在把图往云端传</p>
+      </div>
+    </div>
+    <div class="pain-card">
+      <span class="pain-num">2</span>
+      <div class="col gap1">
+        <h4 style="color:var(--tx); font-weight:500">Midjourney排队</h4>
+        <p class="body">三分钟出图，用不了。再排三分钟，还是用不了</p>
+      </div>
+    </div>
+    <div class="pain-card">
+      <span class="pain-num">3</span>
+      <div class="col gap1">
+        <h4 style="color:var(--tx); font-weight:500">截稿前两小时</h4>
+        <p class="body">Claude弹出"您已达到使用限额"，全卡住</p>
+      </div>
+    </div>
+  </div>
+  <span class="page-dot">2 / 9</span>
+</section>
+
+<!-- ═══════════ S3 · 云端 vs 本地 四维对比（浅色） ═══════════ -->
+<section class="slide light">
+  <h3 style="margin-bottom:min(4vw,3vh)">租的 <span style="color:var(--tx2); font-weight:300">vs</span> <span style="color:var(--cold)">自己的</span></h3>
+  <div class="col" style="width:100%; margin-top:min(2vw,1.5vh)">
+    <!-- header -->
+    <div class="compare-row" style="border-bottom:2px solid var(--div); padding-bottom:min(1.5vw,1vh)">
+      <span class="compare-label"></span>
+      <span class="compare-left" style="color:var(--tx2); font-weight:400">云端AI</span>
+      <span class="compare-divider"></span>
+      <span class="compare-right" style="color:var(--cold); font-weight:500">本地AI</span>
+    </div>
+    <div class="compare-row">
+      <span class="compare-label">隐私</span>
+      <span class="compare-left">上传云端</span>
+      <span class="compare-divider"></span>
+      <span class="compare-right">不出硬盘</span>
+    </div>
+    <div class="compare-row">
+      <span class="compare-label">成本</span>
+      <span class="compare-left">月付烧钱</span>
+      <span class="compare-divider"></span>
+      <span class="compare-right">一次买断</span>
+    </div>
+    <div class="compare-row">
+      <span class="compare-label">延迟</span>
+      <span class="compare-left">排队等待</span>
+      <span class="compare-divider"></span>
+      <span class="compare-right">即时响应</span>
+    </div>
+    <div class="compare-row" style="border-bottom:none">
+      <span class="compare-label">稳定</span>
+      <span class="compare-left">限流崩溃</span>
+      <span class="compare-divider"></span>
+      <span class="compare-right">无限制</span>
+    </div>
+  </div>
+  <span class="page-dot">3 / 9</span>
+</section>
+
+<!-- ═══════════ S4 · 硬件 AMD Ryzen AI Halo（浅色） ═══════════ -->
+<section class="slide light">
+  <h3 style="margin-bottom:min(2vw,1.5vh)">就是一台<span style="color:var(--cold)">小盒子</span></h3>
+  <p class="body" style="margin-bottom:min(4vw,3vh)">AMD Ryzen AI Halo · 把你现在的云AI全替掉</p>
+  <div class="spec-grid">
+    <div class="spec-card">
+      <span class="spec-val">128G</span>
+      <span class="spec-unit">统一内存</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-val">2000亿</span>
+      <span class="spec-unit">参数本地跑</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-val">出厂</span>
+      <span class="spec-unit">ComfyUI + Ollama</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-val">Mac Mini</span>
+      <span class="spec-unit">大小的机身</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-val">$3999</span>
+      <span class="spec-unit">美元定价</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-val">六月</span>
+      <span class="spec-unit">开启预售</span>
+    </div>
+  </div>
+  <span class="page-dot">4 / 9</span>
+</section>
+
+<!-- ═══════════ S5 · 3年成本对比（账单暖底） ═══════════ -->
+<section class="slide bill">
+  <h3 style="margin-bottom:min(3vw,2.5vh); text-align:center; width:100%">三年<span style="color:var(--cold)">拉总账</span></h3>
+  <div class="row gap3" style="width:100%; justify-content:center; align-items:flex-end">
+    <!-- 云端 -->
+    <div class="cost-col">
+      <span class="num" style="font-size:min(8vw,11.5vh); color:rgba(192,80,80,.7)">$25,000</span>
+      <div class="cost-bar cost-bar-cloud">
+        <span class="meta" style="color:rgba(192,80,80,.7)">云端</span>
+      </div>
+    </div>
+    <!-- 节省 -->
+    <div class="col" style="align-items:center; gap:min(1vw,.8vh); padding-bottom:min(2vw,1.5vh)">
+      <span class="meta" style="color:var(--cold); font-weight:500">省</span>
+      <span class="num" style="font-size:min(6vw,9vh); color:var(--cold)">$20,500</span>
+    </div>
+    <!-- 本地 -->
+    <div class="cost-col">
+      <span class="num" style="font-size:min(4vw,6vh); color:var(--cold)">$4,500</span>
+      <div class="cost-bar cost-bar-local">
+        <span class="meta" style="color:#fff">本地</span>
+      </div>
+    </div>
+  </div>
+  <p class="meta" style="margin-top:min(4vw,3vh); text-align:center; width:100%">月订阅超过$700的话，六个月回本</p>
+  <span class="page-dot">5 / 9</span>
+</section>
+
+<!-- ═══════════ S6 · 四件套工具（浅色） ═══════════ -->
+<section class="slide light">
+  <h3 style="margin-bottom:min(3vw,2.5vh)">工具链也<span style="color:var(--cold)">齐了</span></h3>
+  <div class="tool-grid">
+    <div class="tool-card">
+      <span class="tool-icon">🖼️</span>
+      <h4 style="color:var(--tx); font-weight:500">ComfyUI / Fooocus</h4>
+      <p class="body">AI出图，工作流可复用</p>
+      <span class="tag tag-blue" style="align-self:flex-start">免费</span>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">💬</span>
+      <h4 style="color:var(--tx); font-weight:500">Ollama + WebUI</h4>
+      <p class="body">文本对话，类ChatGPT体验</p>
+      <span class="tag tag-blue" style="align-self:flex-start">免费</span>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">📐</span>
+      <h4 style="color:var(--tx); font-weight:500">Open CoDesign</h4>
+      <p class="body">原型设计，开源替代</p>
+      <span class="tag tag-blue" style="align-self:flex-start">免费</span>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">✏️</span>
+      <h4 style="color:var(--tx); font-weight:500">Distinct AI</h4>
+      <p class="body">矢量绘图，无限生成</p>
+      <span class="tag tag-blue" style="align-self:flex-start">免费</span>
+    </div>
+  </div>
+  <p class="meta" style="margin-top:min(3vw,2.5vh); text-align:center; width:100%; color:var(--cold); font-weight:500">全免费 · 全本地 · 你的数据，你的机器</p>
+  <span class="page-dot">6 / 9</span>
+</section>
+
+<!-- ═══════════ S7 · 哪个工具适合谁（浅色） ═══════════ -->
+<section class="slide light">
+  <h3 style="margin-bottom:min(4vw,3vh)">哪个工具<span style="color:var(--cold)">适合你</span>？</h3>
+  <div class="col" style="width:100%">
+    <div class="suit-row">
+      <span class="suit-tool">ComfyUI</span>
+      <span class="suit-who">AI出图熟手</span>
+      <span class="suit-star">⭐⭐⭐</span>
+    </div>
+    <div class="suit-row">
+      <span class="suit-tool">Ollama + WebUI</span>
+      <span class="suit-who">所有人</span>
+      <span class="suit-star">⭐</span>
+    </div>
+    <div class="suit-row">
+      <span class="suit-tool">Open CoDesign</span>
+      <span class="suit-who">产品 / 交互设计师</span>
+      <span class="suit-star">⭐⭐</span>
+    </div>
+    <div class="suit-row">
+      <span class="suit-tool">Distinct AI</span>
+      <span class="suit-who">品牌 / 平面设计师</span>
+      <span class="suit-star">⭐⭐</span>
+    </div>
+  </div>
+  <span class="page-dot">7 / 9</span>
+</section>
+
+<!-- ═══════════ S8 · 不是所有人都需要（浅色） ═══════════ -->
+<section class="slide light">
+  <h3 style="margin-bottom:min(4vw,3vh)">说句<span style="color:var(--cold)">实话</span></h3>
+  <p class="body" style="margin-bottom:min(4vw,3vh)">不是所有人都需要折腾这一下</p>
+  <div class="col gap2" style="width:100%">
+    <div class="honest-item">
+      <span class="honest-num">①</span>
+      <div class="col gap1">
+        <h4 style="color:var(--tx); font-weight:500">月用不到十次AI</h4>
+        <p class="body">云端免费版够用了，别折腾</p>
+      </div>
+    </div>
+    <div class="honest-item">
+      <span class="honest-num">②</span>
+      <div class="col gap1">
+        <h4 style="color:var(--tx); font-weight:500">做的活儿不碰客户隐私</h4>
+        <p class="body">云端更省心，不用维护本地环境</p>
+      </div>
+    </div>
+    <div class="honest-item">
+      <span class="honest-num">③</span>
+      <div class="col gap1">
+        <h4 style="color:var(--tx); font-weight:500">拿不准</h4>
+        <p class="body">观望，别急着掏钱</p>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:min(4vw,3vh); padding:min(2.4vw,2vh) min(3vw,2.5vh); background:#fff; border-left:4px solid var(--cold); width:100%">
+    <p class="body" style="color:var(--tx); font-weight:500">但你要跟我差不多——隐私是底线、账单开始肉疼、排队排到没脾气——这件事真值得认真看看。</p>
+  </div>
+  <span class="page-dot">8 / 9</span>
+</section>
+
+<!-- ═══════════ S9 · 互动投票（浅色） ═══════════ -->
+<section class="slide light">
+  <h2 style="text-align:center; width:100%; max-width:16ch; align-self:center; font-weight:300">
+    你每月AI工具<br>花<span style="color:var(--cold)">多少钱</span>？
+  </h2>
+  <div class="poll-options" style="margin-top:min(4vw,3vh)">
+    <div class="poll-opt">免费</div>
+    <div class="poll-opt">100 以内</div>
+    <div class="poll-opt highlight">100 – 500</div>
+    <div class="poll-opt">500 以上</div>
+  </div>
+  <p class="body" style="text-align:center; width:100%; margin-top:min(4vw,3vh)">
+    踩过保密协议跟AI隐私条款冲突的坑吗？<br>评论区聊聊
+  </p>
+  <svg class="curve" style="left:0; bottom:8vh; width:60%; height:25vh" viewBox="0 0 400 180">
+    <path d="M0 140 Q60 80 120 110 Q200 150 280 70 Q340 30 400 60" fill="none" stroke="var(--cold)" stroke-width="1.2" opacity=".25"/>
+  </svg>
+  <span class="page-dot">9 / 9</span>
+</section>
+
+</div>
+
+<script>
+const deck = document.getElementById('deck');
+let current = 0;
+const total = 9;
+
+function goTo(n) {
+  current = Math.max(0, Math.min(total - 1, n));
+  deck.style.transition = 'transform .45s cubic-bezier(.22,.61,.36,1)';
+  deck.style.transform = `translateX(-${current * 100}vw)`;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(current + 1); }
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); goTo(current - 1); }
+  if (e.key === 'Escape') { goTo(0); }
+});
+
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+document.addEventListener('touchend', e => {
+  const dx = touchX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 50) { goTo(current + (dx > 0 ? 1 : -1)); }
+});
+
+let wheelLock = false;
+document.addEventListener('wheel', e => {
+  if (wheelLock) return;
+  wheelLock = true;
+  setTimeout(() => wheelLock = false, 600);
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault();
+  if (e.deltaX > 30 || e.deltaY > 30) goTo(current + 1);
+  if (e.deltaX < -30 || e.deltaY < -30) goTo(current - 1);
+}, { passive: false });
+</script>
+</body>
+</html>
